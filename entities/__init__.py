@@ -1,1 +1,0 @@
-__all__ = ['User', 'Book', 'Author', 'Genre', 'Favorite']
