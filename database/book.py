@@ -7,15 +7,9 @@ from typing import Optional, List
 class Book:
     id: Optional[int] = None
     title: str = ""
-    genre_ids: List[int] = None
-    author_ids: List[int] = None
+    genre_ids: str = ""
+    author_ids: str = ""
     publication_date: Optional[datetime] = None
-
-    def __post_init__(self):
-        if self.genre_ids is None:
-            self.genre_ids = []
-        if self.author_ids is None:
-            self.author_ids = []
 
     def to_dict(self):
         return {

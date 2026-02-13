@@ -6,33 +6,34 @@ from typing import Optional, List
 class User:
     id: Optional[int] = None
     username: str = ""
+    email: str = ""
     password: str = ""
-    favorites: List[int] = None
-
-    def __post_init__(self):
-        if self.favorites is None:
-            self.favorites = []
+    role: str = ""
+    token: str = ""
 
     def to_public_dict(self):
         return {
             "id": self.id,
-            "username": self.username,
-            "favorites": self.favorites
+            "username": self.username
         }
 
     def to_dict(self):
         return {
             "id": self.id,
             "username": self.username,
+            "email": self.email,
             "password": self.password,
-            "favorites": self.favorites
+            "role": self.role,
+            "token": self.token,
         }
 
     @classmethod
     def from_dict(cls, data):
         return cls(
             id=data.get('id'),
-            username=data.get('username', ''),
-            password=data.get('password', ''),
-            favorites=data.get('favorites', [])
+            username=data.get("username"),
+            password=data.get('password'),
+            email=data.get('email'),
+            role=data.get('role'),
+            token=data.get('token')
         )
